@@ -1,0 +1,112 @@
+
+--// KUZAN + YIN COMBINED RAYFIELD HUB
+--// Blox Fruits
+
+local Rayfield = loadstring(game:HttpGet(
+    "https://sirius.menu/rayfield"
+))()
+
+local Window = Rayfield:CreateWindow({
+    Name = "Kuzan x Yin Hub",
+    LoadingTitle = "Kuzan x Yin",
+    LoadingSubtitle = "Combined Hub",
+    ConfigurationSaving = {
+        Enabled = true,
+        FolderName = "KuzanYinHub",
+        FileName = "Settings"
+    },
+    KeySystem = false
+})
+
+--// MAIN TAB
+local MainTab = Window:CreateTab("Home", 4483362458)
+
+MainTab:CreateSection("Combined Hub")
+
+MainTab:CreateParagraph({
+    Title = "Welcome",
+    Content = "Kuzan Hub and Yin Hub launcher."
+})
+
+--// KUZAN TAB
+local KuzanTab = Window:CreateTab("Kuzan", 4483362458)
+
+KuzanTab:CreateSection("Kuzan Configuration")
+
+local Config = {
+    Team = "Pirates",
+    FastTween = true,
+    AutoHop = false,
+    HopWhenIdle = false,
+    FpsBoost = true,
+    FpsCap = 60,
+    RemoveSFX = true,
+    BlockAcc = false,
+    BlackScreen = false,
+
+    ["Buy Haki"] = {
+        Skyjump = true,
+        Buso = true,
+        Soru = true,
+        Observation = true
+    },
+
+    CursedDualKatana = true,
+    SoulGuitar = true,
+    FarmBoneForx2EXP = false,
+
+    ["Auto Hop API"] = {
+        RipIndra = true,
+        DoughKing = true,
+        FullMoon = true
+    },
+
+    WebhookEnabled = false,
+    WebhookUrl = "",
+    WebhookIntervalMinutes = 5
+}
+
+KuzanTab:CreateButton({
+    Name = "Load Kuzan Hub",
+    Callback = function()
+        Rayfield:Notify({
+            Title = "Kuzan Hub",
+            Content = "External loader not enabled in this safe template.",
+            Duration = 5
+        })
+    end
+})
+
+--// YIN TAB
+local YinTab = Window:CreateTab("Yin", 4483362458)
+
+YinTab:CreateSection("Yin Hub")
+
+YinTab:CreateButton({
+    Name = "Load Yin Hub",
+    Callback = function()
+        Rayfield:Notify({
+            Title = "Yin Hub",
+            Content = "External loader not enabled in this safe template.",
+            Duration = 5
+        })
+    end
+})
+
+--// SETTINGS TAB
+local SettingsTab = Window:CreateTab("Settings", 4483362458)
+
+SettingsTab:CreateSection("Interface")
+
+SettingsTab:CreateButton({
+    Name = "Destroy GUI",
+    Callback = function()
+        Rayfield:Destroy()
+    end
+})
+
+Rayfield:Notify({
+    Title = "Kuzan x Yin",
+    Content = "Combined Rayfield GUI loaded!",
+    Duration = 5
+})
